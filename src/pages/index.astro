@@ -1,11 +1,177 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Plataformas from "../components/secciones/Plataformas.astro";
+import { productos } from "../data/productos";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const destacados = productos.slice(0, 3);
 ---
 
-<Layout>
-	<Welcome />
+<Layout titulo="Inicio | Pixel Andino">
+  <div class="contenedor">
+    <div class="pagina">
+      <main class="principal">
+        <section class="panel hero" aria-labelledby="titulo-hero">
+          <div class="hero__texto">
+            <h1 id="titulo-hero">Sube de nivel tu setup</h1>
+            <p>
+              Videojuegos, software y accesorios con entrega digital inmediata.
+              Precios en dólares, soporte en español y atención desde Cuenca.
+            </p>
+            <div class="hero__acciones">
+              <a class="btn btn--primario" href="/productos">Ver catálogo</a>
+              <a class="btn btn--fantasma" href="/contacto">Escríbenos</a>
+            </div>
+          </div>
+
+          <div class="hero__foto">
+            <img
+              src="/img/hero.avif"
+              alt="Control de videojuegos sobre un escritorio gamer"
+              width="900"
+              height="675"
+              onerror="this.onerror=null;this.src='/img/placeholder.svg'"
+            />
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-beneficios">
+          <h2 id="titulo-beneficios">Por qué elegirnos</h2>
+          <div class="trio">
+            <Beneficio icono="rayo" titulo="Entrega inmediata" texto="Recibe tu clave de activación por correo apenas se confirma el pago." />
+            <Beneficio icono="escudo" titulo="Compra segura" texto="Licencias originales y garantía de reemplazo si la clave falla." />
+            <Beneficio icono="soporte" titulo="Soporte en español" texto="Te ayudamos a instalar y activar tu compra por chat o correo." />
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-destacados">
+          <h2 id="titulo-destacados">Productos destacados</h2>
+          <div class="rejilla">
+            {destacados.map((producto) => <ProductCard producto={producto} />)}
+          </div>
+        </section>
+
+        <Plataformas />
+      </main>
+
+      <aside class="lateral" aria-label="Información de la tienda">
+        <section class="panel">
+          <h2>Datos de la tienda</h2>
+          <p><strong>Horario:</strong> lunes a viernes, de 9:00 a 18:00.</p>
+          <p><strong>Ubicación:</strong> Cuenca, Azuay.</p>
+          <p><strong>Entrega:</strong> digital, por correo.</p>
+        </section>
+        <section class="panel">
+          <h2>Pagos</h2>
+          <p>Precios en dólares con IVA del 15 % incluido.</p>
+        </section>
+        <section class="panel">
+          <h2>¿Dudas con tu compra?</h2>
+          <p>Te respondemos sobre claves, licencias y descargas.</p>
+          <a class="btn btn--fantasma" href="/contacto">Ir a contacto</a>
+        </section>
+      </aside>
+    </div>
+  </div>
 </Layout>
+
+<style>
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-areas: "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .principal {
+    grid-area: principal;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  /* Hero: el único elemento "espectacular" de la página */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 2.2rem;
+    background:
+      radial-gradient(28rem 16rem at 100% 100%, rgba(34, 211, 238, 0.14), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)),
+      var(--superficie);
+  }
+
+  .hero h1 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    line-height: 1.05;
+    color: #fff;
+    text-shadow: 2px 0 var(--magenta), -2px 0 var(--cian);
+  }
+
+  .hero p {
+    max-width: 46ch;
+    margin: 0 0 1.4rem;
+    font-size: 1rem;
+  }
+
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  /* Foto del hero: esquinas cortadas (arriba a la derecha y abajo a la izquierda) */
+  .hero__foto {
+    filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.45));
+  }
+
+  .hero__foto img {
+    display: block;
+    width: 100%;
+    height: auto;          /* sin esto, el atributo height de la etiqueta estiraba la foto */
+    max-height: 440px;
+    object-fit: contain;   /* muestra la foto completa, sin recortar */
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+  }
+
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 860px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "principal"
+        "lateral";
+    }
+
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__foto img {
+      max-height: 320px;
+    }
+  }
+</style>

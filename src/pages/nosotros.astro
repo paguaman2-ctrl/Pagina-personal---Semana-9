@@ -1,0 +1,94 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout
+  titulo="Nosotros | Pixel Andino"
+  descripcion="Conoce a Pixel Andino, la tienda cuencana de videojuegos y software."
+>
+  <div class="contenedor">
+    <div class="pagina">
+      <header class="intro">
+        <h1>Nosotros</h1>
+      </header>
+
+      <main class="principal">
+        <section class="panel" aria-labelledby="titulo-historia">
+          <h2 id="titulo-historia">Nuestra historia</h2>
+          <p>
+            Pixel Andino nació en Cuenca de una frustración común: encontrar
+            juegos y programas originales, a buen precio y con soporte en
+            español, no debería ser complicado.
+          </p>
+          <p>
+            Somos un equipo de jugadores y aficionados a la tecnología.
+            Seleccionamos cada título del catálogo, verificamos las licencias y
+            te acompañamos desde la compra hasta la primera partida.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-valores">
+          <h2 id="titulo-valores">Lo que nos define</h2>
+          <div class="trio">
+            <Beneficio icono="corazon" titulo="Hechos por gamers" texto="Probamos lo que vendemos y recomendamos solo lo que jugaríamos." />
+            <Beneficio icono="etiqueta" titulo="Precios claros" texto="Todo en dólares, con IVA incluido y sin costos ocultos." />
+            <Beneficio icono="estrella" titulo="Catálogo curado" texto="Menos relleno y más títulos que valen la pena." />
+          </div>
+        </section>
+      </main>
+
+      <aside class="lateral" aria-label="Soporte">
+        <section class="panel">
+          <h2>¿Necesitas ayuda?</h2>
+          <p>Atendemos de lunes a viernes, de 9:00 a 18:00.</p>
+          <a class="btn btn--fantasma" href="/contacto">Ir a contacto</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-areas:
+      "intro intro"
+      "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .principal {
+    grid-area: principal;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    min-width: 0;
+  }
+
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 860px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "principal"
+        "lateral";
+    }
+  }
+</style>

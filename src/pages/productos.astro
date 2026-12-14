@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos";
+
+// Cuenta cuántos productos hay en cada categoría
+const conteo = new Map<string, number>();
+for (const p of productos) {
+  conteo.set(p.categoria, (conteo.get(p.categoria) ?? 0) + 1);
+}
+const categorias = [...conteo.entries()];
+---
+
+<Layout titulo="Catálogo | Pixel Andino">
+  <div class="contenedor">
+    <div class="pagina">
+      <header class="intro">
+        <h1>Catálogo</h1>
+        <p class="resumen">Mostrando {productos.length} productos</p>
+      </header>
+
+      <main class="principal">
+        <section class="panel" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Todos los productos</h2>
+          <div class="rejilla">
+            {productos.map((producto) => <ProductCard producto={producto} />)}
+          </div>
+        </section>
+      </main>
+
+      <aside class="lateral" aria-label="Categorías y entrega">
+        <section class="panel">
+          <h2>Categorías</h2>
+          <ul class="categorias">
+            {
+              categorias.map(([nombre, cantidad]) => (
+                <li>
+                  <span>{nombre}</span>
+                  <span class="categorias__cantidad">{cantidad}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section class="panel">
+          <h2>Entrega digital</h2>
+          <p>Recibes la clave o el enlace de descarga por correo. Precios en dólares con IVA incluido.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-areas:
+      "intro intro"
+      "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .resumen {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+  }
+
+  .principal {
+    grid-area: principal;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+
+  .categorias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .categorias li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 0.9rem;
+  }
+
+  .categorias li:last-child {
+    border-bottom: 0;
+  }
+
+  .categorias__cantidad {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    color: var(--cian);
+  }
+
+  @media (max-width: 860px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "principal"
+        "lateral";
+    }
+  }
+</style>

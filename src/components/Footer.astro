@@ -1,0 +1,56 @@
+---
+const anio = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__contenido">
+    <div class="footer__info">
+      <p>Precios en dólares con IVA del 15 % incluido.</p>
+      <p>Entrega digital por correo apenas se confirma el pago.</p>
+    </div>
+    <p class="footer__legal">
+      © {anio} Pixel Andino. Proyecto académico de Diseño Web, ITSP Sudamericano.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: auto;
+    background: #05060d;
+    border-top: 1px solid var(--borde);
+    position: relative;
+  }
+
+  .footer::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 12rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--violeta), var(--cian));
+  }
+
+  .footer__contenido {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.8rem 2rem;
+  }
+
+  .footer p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--texto-suave);
+  }
+
+  .footer__legal {
+    max-width: 38ch;
+  }
+</style>

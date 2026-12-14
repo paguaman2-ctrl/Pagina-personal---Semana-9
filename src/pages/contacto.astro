@@ -1,0 +1,286 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Cómo recibo mi compra?",
+    respuesta: "Por correo electrónico, con la clave de activación o el enlace de descarga, apenas se confirma el pago.",
+  },
+  {
+    pregunta: "¿Qué formas de pago aceptan?",
+    respuesta: "Transferencia bancaria y tarjeta de crédito o débito.",
+  },
+  {
+    pregunta: "¿Los precios incluyen IVA?",
+    respuesta: "Sí, todos los precios están en dólares e incluyen el IVA del 15 %.",
+  },
+  {
+    pregunta: "¿Qué pasa si la clave no funciona?",
+    respuesta: "Escríbenos con tu número de pedido. Reemplazamos la clave o devolvemos tu dinero.",
+  },
+];
+---
+
+<Layout
+  titulo="Contacto | Pixel Andino"
+  descripcion="Escríbenos, revisa las preguntas frecuentes y conoce el horario de atención de Pixel Andino."
+>
+  <div class="contenedor">
+    <div class="pagina">
+      <header class="intro">
+        <h1>Contacto</h1>
+        <p class="intro__texto">¿Tienes una duda sobre tu pedido o un producto? Escríbenos.</p>
+      </header>
+
+      <main class="principal">
+        <section class="panel" aria-labelledby="titulo-escribenos">
+          <h2 id="titulo-escribenos">Escríbenos</h2>
+          <form id="form-contacto" class="formulario">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+            </div>
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" required />
+            </div>
+            <div class="campo">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primario">Enviar</button>
+            <p id="form-estado" class="estado" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-faq">
+          <h2 id="titulo-faq">Preguntas frecuentes</h2>
+          {
+            preguntas.map((item) => (
+              <details class="faq">
+                <summary>{item.pregunta}</summary>
+                <p>{item.respuesta}</p>
+              </details>
+            ))
+          }
+        </section>
+      </main>
+
+      <aside class="lateral" aria-label="Horario, ubicación y redes">
+        <section class="panel">
+          <h2>Horario</h2>
+          <dl class="horario">
+            <div><dt>Lunes a viernes</dt><dd>9:00 a 18:00</dd></div>
+            <div><dt>Sábado</dt><dd>9:00 a 13:00</dd></div>
+            <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2>Ubicación</h2>
+          <p>Cuenca, Azuay, Ecuador. Atención en línea.</p>
+          <p class="nota">Dirección referencial.</p>
+        </section>
+        <section class="panel">
+          <h2>Redes</h2>
+          <ul class="redes">
+            <li>Discord: Pixel Andino</li>
+            <li>Instagram: @pixelandino</li>
+            <li>WhatsApp: +593 99 999 9999</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Demostración: el formulario aún no se conecta a ningún servidor.
+  const form = document.querySelector<HTMLFormElement>("#form-contacto");
+  const estado = document.querySelector<HTMLElement>("#form-estado");
+
+  form?.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    if (estado) {
+      estado.textContent =
+        "¡Gracias por escribirnos! (Demostración: el formulario aún no envía datos.)";
+    }
+    form.reset();
+  });
+</script>
+
+<style>
+  /* Áreas de la cuadrícula: encabezado arriba, main + aside debajo */
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-areas:
+      "intro intro"
+      "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .intro__texto {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+  }
+
+  .principal {
+    grid-area: principal;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  /* Celular: una sola columna, el aside baja debajo del main */
+  @media (max-width: 860px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "principal"
+        "lateral";
+    }
+  }
+
+  /* Formulario */
+  .formulario {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .campo label {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.8rem;
+    border: 0;
+    border-radius: var(--radio);
+    background: #0a0c1d;
+    box-shadow: inset 0 0 0 1px var(--borde);
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--texto);
+  }
+
+  .campo input:focus-visible,
+  .campo textarea:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--cian);
+  }
+
+  .campo textarea {
+    resize: vertical;
+  }
+
+  .formulario .btn {
+    justify-self: start;
+  }
+
+  .panel .estado {
+    margin: 0;
+    min-height: 1.4em;
+    color: var(--cian);
+    font-weight: 500;
+  }
+
+  /* Preguntas frecuentes */
+  .faq {
+    border-bottom: 1px solid var(--borde);
+    padding: 0.8rem 0;
+  }
+
+  .faq:last-child {
+    border-bottom: 0;
+  }
+
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: "+";
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--cian);
+  }
+
+  .faq[open] summary::after {
+    content: "−";
+  }
+
+  .panel .faq p {
+    margin: 0.6rem 0 0;
+  }
+
+  /* Aside */
+  .horario {
+    margin: 0;
+  }
+
+  .horario div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+  }
+
+  .horario dt {
+    font-weight: 500;
+  }
+
+  .horario dd {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+
+  .panel .nota {
+    margin: 0;
+    font-size: 0.78rem;
+    font-style: italic;
+  }
+
+  .redes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+  }
+</style>

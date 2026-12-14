@@ -1,0 +1,82 @@
+---
+// Plataformas.astro · sección "Juega donde quieras"
+// Las plataformas salen de un arreglo: para agregar una, añade un objeto.
+const plataformas = [
+  {
+    nombre: "PC",
+    dispositivos: ["Windows", "Mac", "Linux"],
+    descripcion: "Juegos y software con licencia original para tu computador.",
+  },
+  {
+    nombre: "Consola",
+    dispositivos: ["Xbox", "PlayStation", "Switch"],
+    descripcion: "Títulos y accesorios para jugar en la sala.",
+  },
+  {
+    nombre: "Móvil",
+    dispositivos: ["Android", "iOS"],
+    descripcion: "Juegos y herramientas para llevar en el bolsillo.",
+  },
+];
+---
+
+<section class="panel" aria-labelledby="titulo-plataformas">
+  <h2 id="titulo-plataformas">Juega donde quieras</h2>
+
+  <div class="plataformas">
+    {
+      plataformas.map((plataforma) => (
+        <article class="plataforma">
+          <h3 class="plataforma__nombre">{plataforma.nombre}</h3>
+          <ul class="plataforma__lista">
+            {plataforma.dispositivos.map((d) => <li>{d}</li>)}
+          </ul>
+          <p class="plataforma__texto">{plataforma.descripcion}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .plataformas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .plataforma {
+    padding: 1rem 1.05rem;
+    background: var(--superficie-2);
+    border-radius: var(--radio);
+    border-top: 2px solid var(--cian);
+  }
+
+  .plataforma__nombre {
+    margin: 0 0 0.5rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .plataforma__lista {
+    list-style: none;
+    margin: 0 0 0.7rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .plataforma__lista li {
+    padding: 0.1rem 0.55rem;
+    border-radius: 0.25rem;
+    background: rgba(139, 92, 246, 0.2);
+    font-size: 0.72rem;
+    color: #d6c9ff;
+  }
+
+  .panel .plataforma__texto {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+</style>
